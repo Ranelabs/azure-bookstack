@@ -20,3 +20,11 @@ module "network" {
   location            = local.location
   tags                = local.tags
 }
+module "database" {
+  source              = "./modules/database"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = local.location
+  tags                = local.tags
+  subnet_id           = module.network.db_subnet_id
+  vnet_id             = module.network.vnet_id
+}
