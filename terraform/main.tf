@@ -19,7 +19,9 @@ module "network" {
   resource_group_name = azurerm_resource_group.main.name
   location            = local.location
   tags                = local.tags
+  admin_ip_cidr       = var.admin_ip
 }
+
 module "database" {
   source              = "./modules/database"
   resource_group_name = azurerm_resource_group.main.name
@@ -27,4 +29,14 @@ module "database" {
   tags                = local.tags
   subnet_id           = module.network.db_subnet_id
   vnet_id             = module.network.vnet_id
+}
+
+module "compute" {
+  source              = "./modules/compute"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = local.location
+  tags                = local.tags
+  subnet_id           = module.network.app_subnet_id
+  ssh_public_key      = file(pathexpand("~/.ssh/bookstack_vm.pub"))
+  vm_size             = "Standard_D2als_v6"
 }

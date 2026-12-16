@@ -54,3 +54,16 @@ resource "azurerm_mysql_flexible_database" "bookstack" {
   charset             = "utf8mb4"
   collation           = "utf8mb4_unicode_ci"
 }
+resource "azurerm_mysql_flexible_server_configuration" "tls" {
+  name                = "require_secure_transport"
+  resource_group_name = var.resource_group_name
+  server_name         = azurerm_mysql_flexible_server.this.name
+  value               = "OFF"
+}
+
+resource "azurerm_mysql_flexible_server_configuration" "gipk" {
+  name                = "sql_generate_invisible_primary_key"
+  resource_group_name = var.resource_group_name
+  server_name         = azurerm_mysql_flexible_server.this.name
+  value               = "OFF"
+}

@@ -7,7 +7,13 @@ variable "location" {
   type        = string
   description = "Azure region"
 }
+
 variable "tags" {
   type        = map(string)
   description = "Tags required by Azure Policy"
+}
+
+variable "admin_ip_cidr" {
+  type        = string
+  description = "Your public IP in CIDR form, allowed to SSH"
 }
