@@ -40,3 +40,11 @@ module "compute" {
   ssh_public_key      = file(pathexpand("~/.ssh/bookstack_vm.pub"))
   vm_size             = "Standard_D2als_v6"
 }
+module "monitoring" {
+  source              = "./modules/monitoring"
+  resource_group_name = azurerm_resource_group.main.name
+  tags                = local.tags
+  alert_email         = var.alert_email
+  vm_id               = module.compute.vm_id
+  db_server_id        = module.database.server_id
+}
