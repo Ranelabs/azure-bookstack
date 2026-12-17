@@ -48,3 +48,11 @@ module "monitoring" {
   vm_id               = module.compute.vm_id
   db_server_id        = module.database.server_id
 }
+
+module "backup" {
+  source              = "./modules/backup"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = local.location
+  tags                = local.tags
+  vm_id               = module.compute.vm_id
+}

@@ -7,6 +7,14 @@ terraform {
       version = "~> 4.0"
     }
   }
+
+  backend "azurerm" {
+    resource_group_name  = "rg-tfstate"
+    storage_account_name = "tfstatebookstack29791"
+    container_name       = "tfstate"
+    key                  = "bookstack.tfstate"
+    use_azuread_auth     = true
+  }
 }
 
 provider "azurerm" {
