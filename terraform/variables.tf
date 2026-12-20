@@ -1,5 +1,5 @@
-variable "admin_ip" {
-  type        = string
+variable "admin_ips" {
+  type        = list(string)
   description = "Admin public IP in CIDR form"
 }
 variable "alert_email" {

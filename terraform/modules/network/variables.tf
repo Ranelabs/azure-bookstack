@@ -13,7 +13,7 @@ variable "tags" {
   description = "Tags required by Azure Policy"
 }
 
-variable "admin_ip_cidr" {
-  type        = string
+variable "admin_ip_cidrs" {
+  type        = list(string)
   description = "Your public IP in CIDR form, allowed to SSH"
 }
