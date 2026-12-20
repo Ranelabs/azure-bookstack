@@ -16,6 +16,17 @@ flowchart TD
   alerts["Azure Monitor alerts"] -.->|watches| vm
   alerts -.->|watches| db
 ```
+## Secrets
+
+The database password and the Entra client secret used to sit in a plain env file on the VM. They live in Azure Key Vault now.
+
+- The vault uses RBAC instead of access policies.
+- The VM's managed identity can read secrets and nothing else.
+- I can write secrets, so Terraform stores the DB password. The Entra secret I add by hand with the CLI, so it never ends up in code or state.
+- `scripts/run-bookstack.sh` asks the vault for both secrets when the container starts, writes them to a temp file in memory, hands it to Docker, and deletes it right away.
+- To rotate a secret, I update it in the vault and rerun the script.
+
+What this doesn't fix: Docker still keeps the values in the container's config, so someone with root on the VM could read them. The vault also has a public endpoint, protected by Entra sign-in and roles. A real setup would use a private endpoint, and run the app on Container Apps or AKS so secrets never touch the host.
 
 - **Network:** I put the VM and the database in separate subnets. The firewall only allows web
   traffic, and I limited SSH to my own IP so the VM isn't open to the whole internet.
@@ -70,10 +81,6 @@ Terraform generates the database password and keeps it marked as sensitive.
 I wrote up the problems I ran into in [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
 ## Things I'd fix next
-
-- The database connection doesn't require TLS. I turned that off to get BookStack running. It's
-  only reachable inside the private network, but I'd still turn TLS back on.
-- The Entra client secret and the database password sit in a file on the VM. Next up is Azure Key Vault.
 - A couple of things were made by hand instead of with Terraform: the state storage account and
   the policy exemption for Azure Backup.
 - No CI/CD pipeline yet.
