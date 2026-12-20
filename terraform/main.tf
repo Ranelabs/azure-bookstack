@@ -19,7 +19,7 @@ module "network" {
   resource_group_name = azurerm_resource_group.main.name
   location            = local.location
   tags                = local.tags
-  admin_ip_cidrs = var.admin_ips
+  admin_ip_cidrs      = var.admin_ips
 }
 
 module "database" {
@@ -64,4 +64,6 @@ module "keyvault" {
   tags                = local.tags
   vm_principal_id     = module.compute.vm_principal_id
   db_password         = module.database.db_password
+  deployer_object_id  = var.deployer_object_id
+  ci_object_id        = var.ci_object_id
 }

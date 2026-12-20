@@ -7,3 +7,6 @@ variable "db_password" {
   type      = string
   sensitive = true
 }
+
+variable "deployer_object_id" { type = string }
+variable "ci_object_id" { type = string }

@@ -67,7 +67,7 @@ resource "azurerm_network_security_group" "app" {
     protocol                   = "Tcp"
     source_port_range          = "*"
     destination_port_range     = "22"
-    source_address_prefixes = var.admin_ip_cidrs
+    source_address_prefixes    = var.admin_ip_cidrs
     destination_address_prefix = "*"
   }
 }

@@ -22,7 +22,7 @@ resource "azurerm_key_vault" "main" {
 resource "azurerm_role_assignment" "deployer" {
   scope                = azurerm_key_vault.main.id
   role_definition_name = "Key Vault Secrets Officer"
-  principal_id         = data.azurerm_client_config.current.object_id
+  principal_id         = var.deployer_object_id
 }
 
 # The VM's managed identity can only read secrets
@@ -36,5 +36,12 @@ resource "azurerm_key_vault_secret" "db_password" {
   name         = "db-password"
   value        = var.db_password
   key_vault_id = azurerm_key_vault.main.id
-  depends_on   = [azurerm_role_assignment.deployer]
+  depends_on   = [azurerm_role_assignment.deployer, azurerm_role_assignment.ci]
+}
+
+# The CI pipeline can write secrets too
+resource "azurerm_role_assignment" "ci" {
+  scope                = azurerm_key_vault.main.id
+  role_definition_name = "Key Vault Secrets Officer"
+  principal_id         = var.ci_object_id
 }
