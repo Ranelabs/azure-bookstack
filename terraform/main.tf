@@ -37,7 +37,7 @@ module "compute" {
   location            = local.location
   tags                = local.tags
   subnet_id           = module.network.app_subnet_id
-  ssh_public_key      = file(pathexpand("~/.ssh/bookstack_vm.pub"))
+  ssh_public_key      = var.ssh_public_key
   vm_size             = "Standard_D2als_v6"
 }
 module "monitoring" {
